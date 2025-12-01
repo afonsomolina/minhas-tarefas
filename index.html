@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minhas Tarefas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .focus-banner {
+      width: 100%;
+      background: #f97316;
+      color: #111827;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .app-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 900px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 20px 28px;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.12);
+      border: 1px solid #e5e7eb;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      color: #111827;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .top-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .top-row input[type="date"],
+    .top-row select {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      color: #111827;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .form-row input[type="text"],
+    .form-row select {
+      flex: 1;
+      min-width: 140px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #22c55e;
+      color: #064e3b;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+    }
+
+    .lists {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .lists {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .list-header h2 {
+      font-size: 0.95rem;
+      margin: 0;
+      color: #111827;
+    }
+
+    .counter {
+      font-size: 0.75rem;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .list-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .list-header-right label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .list-header-right input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #22c55e;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .task-title {
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #111827;
+    }
+
+    .task-title.done {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    .task-tag,
+    .task-area,
+    .priority-pill,
+    .status-pill {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      color: #4b5563;
+      white-space: nowrap;
+      background: #f9fafb;
+    }
+
+    .task-area {
+      border-style: dashed;
+      opacity: 0.9;
+    }
+
+    .priority-pill {
+      font-weight: 500;
+    }
+
+    .priority-alta {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .priority-media {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .priority-baixa {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .status-done {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .status-skipped {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .empty-text {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      padding: 6px 0;
+    }
+
+    .footer-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      gap: 2px;
+    }
+
+    .segmented-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      background: transparent;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .segmented-btn.active {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* cores específicas */
+    .segmented-btn[data-area="profissional"].active {
+      background: #dbeafe;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .segmented-btn[data-area="pessoal"].active {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .stat-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    canvas {
+      width: 100% !important;
+      max-height: 220px;
+    }
+
+    /* prioridade colorida no select */
+    #taskPrioritySelect.priority-select-alta {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    #taskPrioritySelect.priority-select-media {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    #taskPrioritySelect.priority-select-baixa {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+  </style>
+</head>
+<body>
+  <div class="focus-banner">
+    Descarregue suas tarefas aqui e tenha mente livre para prosperar
+  </div>
+
+  <div class="app-wrapper">
+    <div class="app">
+      <h1>Minhas Tarefas</h1>
+      <div class="subtitle" id="subtitle"></div>
+
+      <div class="top-row">
+        <div class="top-group" style="flex-basis:100%;">
+          <span>Altere a data para planejar dias futuros ou revisar dias passados.</span>
+        </div>
+
+        <div class="top-group">
+          <span>Dia da tarefa:</span>
+          <input type="date" id="datePicker" />
+        </div>
+        <div class="top-group">
+          <span>Data rápida:</span>
+          <select id="quickDateSelect">
+            <option value="today">Hoje</option>
+            <option value="tomorrow">Amanhã</option>
+            <option value="other">Outra data…</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Nova tarefa para o dia</div>
+
+        <div class="form-row" style="margin-bottom:8px;">
+          <div class="segmented" id="areaGroup">
+            <button type="button" class="segmented-btn active" data-area="profissional">Profissional</button>
+            <button type="button" class="segmented-btn" data-area="pessoal">Pessoal</button>
+          </div>
+
+          <select id="taskCategorySelect"></select>
+
+          <button type="button" class="btn btn-outline btn-sm" id="addCategoryBtn">
+            + Categoria
+          </button>
+
+          <select id="taskPrioritySelect">
+            <option value="media">Prioridade: Média</option>
+            <option value="alta">Prioridade: Alta</option>
+            <option value="baixa">Prioridade: Baixa</option>
+          </select>
+
+          <select id="taskRecurrenceSelect">
+            <option value="none">Não recorrente</option>
+            <option value="daily">Recorrente: diária (60 dias)</option>
+            <option value="weekly">Recorrente: semanal (60 dias)</option>
+            <option value="monthly">Recorrente: mensal (6 meses)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <input id="taskTitle" type="text" placeholder="Ex: Gravar 3 Reels, revisar anúncios, treino..." />
+          <button class="btn btn-primary" id="addTaskBtn">Adicionar</button>
+        </div>
+      </div>
+
+      <div class="lists">
+        <div class="card">
+          <div class="list-header">
+            <h2>A fazer</h2>
+            <span class="counter" id="pendingCount"></span>
+          </div>
+          <ul id="pendingList"></ul>
+        </div>
+
+        <div class="card">
+          <div class="list-header">
+            <h2>Concluídas</h2>
+            <div class="list-header-right">
+              <label>
+                <input type="checkbox" id="hideDoneToggle" />
+                Ocultar
+              </label>
+              <span class="counter" id="doneCount"></span>
+            </div>
+          </div>
+          <ul id="doneList"></ul>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">Histórico de produtividade</span>
+            <div class="segmented" id="statsModeGroup">
+              <button type="button" class="segmented-btn active" data-mode="day">Dia</button>
+              <button type="button" class="segmented-btn" data-mode="week">Semana</button>
+              <button type="button" class="segmented-btn" data-mode="month">Mês</button>
+            </div>
+          </div>
+          <div class="stats-row" id="monthSummary"></div>
+          <canvas id="monthChart"></canvas>
+        </div>
+      </div>
+
+      <div class="footer-row">
+        <div>
+          Dados salvos neste navegador via <code>localStorage</code>.
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span>Altere a data para planejar dias futuros ou revisar dias passados.</span>
+          <button class="btn btn-outline btn-sm" id="clearDoneBtn">
+            Limpar concluídas do dia
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const STORAGE_KEY = "todo_diario_v2";
+    const CATEGORY_KEY = "todo_categorias";
+
+    const DEFAULT_CATEGORIES = [
+      "Gestão",
+      "Produto",
+      "Saúde",
+      "Intelectual",
+      "Financeiro",
+      "Tráfego",
+      "Espiritual"
+    ];
+
+    let currentArea = "profissional";
+    let monthChartInstance = null;
+    let hideDone = false;
+    let currentStatsMode = "day"; // day | week | month
+
+    function todayISO() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function tomorrowISO() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function loadAllTasks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        console.error("Erro ao ler localStorage", e);
+        return [];
+      }
+    }
+
+    function saveAllTasks(tasks) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function statusOf(t) {
+      if (t.status) return t.status;
+      if (t.done) return "done";
+      return "pending";
+    }
+
+    function getTasksForDate(dateStr) {
+      return loadAllTasks().filter(t => t.date === dateStr);
+    }
+
+    function setSubtitle(dateStr) {
+      const subtitle = document.getElementById("subtitle");
+      const d = new Date(dateStr + "T00:00:00");
+      const opts = { weekday: "long", day: "2-digit", month: "short" };
+      const label = d.toLocaleDateString("pt-BR", opts);
+      subtitle.textContent = `Planejando o dia: ${label}`;
+    }
+
+    function autoMarkSkippedForPastDate(dateStr) {
+      const today = todayISO();
+      if (dateStr >= today) return;
+
+      const all = loadAllTasks();
+      let changed = false;
+
+      all.forEach(t => {
+        if (t.date === dateStr) {
+          const s = statusOf(t);
+          if (s === "pending") {
+            t.status = "skipped";
+            t.done = false;
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) saveAllTasks(all);
+    }
+
+    function createTaskItem(task) {
+      const li = document.createElement("li");
+      li.className = "task-item";
+
+      const left = document.createElement("div");
+      left.className = "task-left";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = statusOf(task) === "done";
+      checkbox.addEventListener("change", () => toggleTaskDone(task.id));
+
+      const title = document.createElement("div");
+      title.className = "task-title" + (statusOf(task) === "done" ? " done" : "");
+      title.textContent = task.title;
+
+      left.appendChild(checkbox);
+      left.appendChild(title);
+
+      if (task.category) {
+        const tag = document.createElement("span");
+        tag.className = "task-tag";
+        tag.textContent = task.category;
+        left.appendChild(tag);
+      }
+
+      if (task.area) {
+        const area = document.createElement("span");
+        area.className = "task-area";
+        area.textContent = task.area === "profissional" ? "Profissional" : "Pessoal";
+        left.appendChild(area);
+      }
+
+      if (task.priority) {
+        const pr = document.createElement("span");
+        pr.className = "priority-pill";
+        if (task.priority === "alta") {
+          pr.classList.add("priority-alta");
+          pr.textContent = "Alta";
+        } else if (task.priority === "baixa") {
+          pr.classList.add("priority-baixa");
+          pr.textContent = "Baixa";
+        } else {
+          pr.classList.add("priority-media");
+          pr.textContent = "Média";
+        }
+        left.appendChild(pr);
+      }
+
+      const status = statusOf(task);
+      if (status === "done" || status === "skipped") {
+        const st = document.createElement("span");
+        st.className = "status-pill";
+        if (status === "done") {
+          st.classList.add("status-done");
+          st.textContent = "Feita";
+        } else {
+          st.classList.add("status-skipped");
+          st.textContent = "Não feita";
+        }
+        left.appendChild(st);
+      }
+
+      const right = document.createElement("div");
+      right.className = "task-actions";
+
+      const skipBtn = document.createElement("button");
+      skipBtn.className = "btn btn-outline btn-sm";
+      skipBtn.textContent = "Não farei";
+      skipBtn.addEventListener("click", () => markTaskSkipped(task.id));
+
+      const postponeBtn = document.createElement("button");
+      postponeBtn.className = "btn btn-outline btn-sm";
+      postponeBtn.textContent = "Adiar p/ amanhã";
+      postponeBtn.addEventListener("click", () => postponeTask(task.id));
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn btn-outline btn-sm";
+      delBtn.textContent = "Excluir";
+      delBtn.addEventListener("click", () => deleteTask(task.id));
+
+      right.appendChild(skipBtn);
+      right.appendChild(postponeBtn);
+      right.appendChild(delBtn);
+
+      li.appendChild(left);
+      li.appendChild(right);
+
+      return li;
+    }
+
+    function renderTasks() {
+      const dateStr = document.getElementById("datePicker").value || todayISO();
+      autoMarkSkippedForPastDate(dateStr);
+
+      const tasks = getTasksForDate(dateStr);
+      const pendingList = document.getElementById("pendingList");
+      const doneList = document.getElementById("doneList");
+      const pendingCount = document.getElementById("pendingCount");
+      const doneCount = document.getElementById("doneCount");
+
+      pendingList.innerHTML = "";
+      doneList.innerHTML = "";
+
+      const pendentes = tasks.filter(t => statusOf(t) === "pending");
+      const concluidas = tasks.filter(t => statusOf(t) !== "pending");
+
+      pendingCount.textContent = pendentes.length ? `${pendentes.length} tarefa(s)` : "Nada a fazer 🎯";
+      doneCount.textContent = concluidas.length ? `${concluidas.length} tarefa(s)` : "Nenhuma concluída";
+
+      if (!pendentes.length) {
+        const li = document.createElement("li");
+        li.className = "empty-text";
+        li.textContent = "Adicione uma tarefa para começar o dia.";
+        pendingList.appendChild(li);
+      } else {
+        pendentes.forEach(t => pendingList.appendChild(createTaskItem(t)));
+      }
+
+      if (hideDone) {
+        const li = document.createElement("li");
+        li.className = "empty-text";
+        li.textContent = concluidas.length ? "Concluídas ocultadas." : "Nenhuma concluída ainda.";
+        doneList.appendChild(li);
+      } else {
+        if (!concluidas.length) {
+          const li = document.createElement("li");
+          li.className = "empty-text";
+          li.textContent = "Conclua alguma tarefa e ela aparece aqui.";
+          doneList.appendChild(li);
+        } else {
+          concluidas.forEach(t => doneList.appendChild(createTaskItem(t)));
+        }
+      }
+
+      setSubtitle(dateStr);
+      updateProductivityStats(dateStr);
+    }
+
+    function addTask() {
+      const titleInput = document.getElementById("taskTitle");
+      const categorySelect = document.getElementById("taskCategorySelect");
+      const prioritySelect = document.getElementById("taskPrioritySelect");
+      const recurrenceSelect = document.getElementById("taskRecurrenceSelect");
+      const dateStr = document.getElementById("datePicker").value || todayISO();
+
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      const category = categorySelect.value || "";
+      const priority = prioritySelect.value;
+      const recurrence = recurrenceSelect.value;
+
+      const all = loadAllTasks();
+      const baseDateObj = new Date(dateStr + "T00:00:00");
+      const nowIso = new Date().toISOString();
+
+      function pushTaskFor(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        const ds = `${y}-${m}-${d}`;
+
+        all.push({
+          id: Date.now() + Math.floor(Math.random() * 100000),
+          title,
+          category,
+          area: currentArea,
+          priority,
+          date: ds,
+          status: "pending",
+          done: false,
+          createdAt: nowIso,
+          recurrence
+        });
+      }
+
+      // Sempre cria na data base
+      pushTaskFor(baseDateObj);
+
+      // Recorrência para os próximos 60 dias
+      if (recurrence !== "none") {
+        const horizonDays = 60;
+        for (let i = 1; i <= horizonDays; i++) {
+          const d = new Date(baseDateObj);
+          d.setDate(d.getDate() + i);
+
+          if (recurrence === "daily") {
+            pushTaskFor(d);
+          } else if (recurrence === "weekly") {
+            if (d.getDay() === baseDateObj.getDay()) pushTaskFor(d);
+          } else if (recurrence === "monthly") {
+            if (d.getDate() === baseDateObj.getDate()) pushTaskFor(d);
+          }
+        }
+      }
+
+      saveAllTasks(all);
+
+      titleInput.value = "";
+      titleInput.focus();
+
+      renderTasks();
+    }
+
+    function toggleTaskDone(id) {
+      const all = loadAllTasks();
+      const idx = all.findIndex(t => t.id === id);
+      if (idx >= 0) {
+        const currentStatus = statusOf(all[idx]);
+        if (currentStatus === "done") {
+          all[idx].status = "pending";
+          all[idx].done = false;
+        } else {
+          all[idx].status = "done";
+          all[idx].done = true;
+        }
+        saveAllTasks(all);
+        renderTasks();
+      }
+    }
+
+    function markTaskSkipped(id) {
+      const all = loadAllTasks();
+      const idx = all.findIndex(t => t.id === id);
+      if (idx >= 0) {
+        all[idx].status = "skipped";
+        all[idx].done = false;
+        saveAllTasks(all);
+        renderTasks();
+      }
+    }
+
+    function postponeTask(id) {
+      const all = loadAllTasks();
+      const idx = all.findIndex(t => t.id === id);
+      if (idx >= 0) {
+        const t = all[idx];
+        const d = new Date(t.date + "T00:00:00");
+        d.setDate(d.getDate() + 1);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const da = String(d.getDate()).padStart(2, "0");
+        t.date = `${y}-${m}-${da}`;
+        t.status = "pending";
+        t.done = false;
+        saveAllTasks(all);
+        renderTasks();
+      }
+    }
+
+    function deleteTask(id) {
+      const all = loadAllTasks();
+      const filtered = all.filter(t => t.id !== id);
+      saveAllTasks(filtered);
+      renderTasks();
+    }
+
+    function clearDoneForCurrentDay() {
+      const dateStr = document.getElementById("datePicker").value || todayISO();
+      const all = loadAllTasks();
+      const filtered = all.filter(t => !(t.date === dateStr && statusOf(t) !== "pending"));
+      saveAllTasks(filtered);
+      renderTasks();
+    }
+
+    function setArea(area) {
+      currentArea = area;
+      const buttons = document.querySelectorAll("#areaGroup .segmented-btn");
+      buttons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.area === area);
+      });
+    }
+
+    function getWeekRange(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      const day = d.getDay(); // 0-dom,1-seg...
+      const diffToMonday = day === 0 ? -6 : 1 - day;
+      const start = new Date(d);
+      start.setDate(d.getDate() + diffToMonday);
+      const days = [];
+      for (let i = 0; i < 7; i++) {
+        const cur = new Date(start);
+        cur.setDate(start.getDate() + i);
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, "0");
+        const da = String(cur.getDate()).padStart(2, "0");
+        days.push(`${y}-${m}-${da}`);
+      }
+      return days;
+    }
+
+    function updateProductivityStats(dateStr) {
+      const summaryEl = document.getElementById("monthSummary");
+      const all = loadAllTasks();
+      const mode = currentStatsMode;
+
+      let labels = [];
+      let values = [];
+      let totalTasks = 0;
+      let totalDone = 0;
+      let totalSkipped = 0;
+
+      if (mode === "day") {
+        const tasks = all.filter(t => t.date === dateStr);
+        totalTasks = tasks.length;
+        tasks.forEach(t => {
+          const s = statusOf(t);
+          if (s === "done") {
+            totalDone++;
+          } else if (s === "skipped") {
+            totalSkipped++;
+          }
+        });
+        labels = ["Dia"];
+        values = [totalDone];
+      } else if (mode === "week") {
+        const weekDates = getWeekRange(dateStr);
+        const dayLabels = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+        labels = dayLabels;
+        values = new Array(7).fill(0);
+
+        weekDates.forEach((ds, idx) => {
+          const tasks = all.filter(t => t.date === ds);
+          tasks.forEach(t => {
+            totalTasks++;
+            const s = statusOf(t);
+            if (s === "done") {
+              totalDone++;
+              values[idx]++;
+            } else if (s === "skipped") {
+              totalSkipped++;
+            }
+          });
+        });
+      } else {
+        const [year, month] = dateStr.split("-").map(Number);
+        const daysInMonth = new Date(year, month, 0).getDate();
+        labels = [];
+        values = new Array(daysInMonth).fill(0);
+
+        all.forEach(t => {
+          if (!t.date) return;
+          const [y, m, d] = t.date.split("-").map(Number);
+          if (y === year && m === month) {
+            totalTasks++;
+            const s = statusOf(t);
+            if (s === "done") {
+              totalDone++;
+              if (d >= 1 && d <= daysInMonth) {
+                values[d - 1] += 1;
+              }
+            } else if (s === "skipped") {
+              totalSkipped++;
+            }
+          }
+        });
+
+        for (let i = 1; i <= daysInMonth; i++) {
+          labels.push(String(i));
+        }
+      }
+
+      const percent = totalTasks ? Math.round((totalDone / totalTasks) * 100) : 0;
+
+      let labelPeriodo = "";
+      if (mode === "day") labelPeriodo = "dia";
+      else if (mode === "week") labelPeriodo = "semana";
+      else labelPeriodo = "mês";
+
+      summaryEl.innerHTML = `
+        <div class="stat-pill">Período: <strong>${labelPeriodo}</strong></div>
+        <div class="stat-pill">Tarefas no período: <strong>${totalTasks}</strong></div>
+        <div class="stat-pill">Concluídas: <strong>${totalDone}</strong></div>
+        <div class="stat-pill">Não feitas: <strong>${totalSkipped}</strong></div>
+        <div class="stat-pill">Produtividade: <strong>${percent}%</strong></div>
+      `;
+
+      const ctx = document.getElementById("monthChart").getContext("2d");
+
+      if (monthChartInstance) {
+        monthChartInstance.destroy();
+      }
+
+      monthChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Tarefas concluídas",
+            data: values,
+            borderWidth: 1,
+            borderRadius: 6,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { maxTicksLimit: mode === "month" ? 12 : 7 }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: "rgba(209,213,219,0.7)" }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.parsed.y} tarefa(s) concluída(s)`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function changeDay(delta) {
+      const picker = document.getElementById("datePicker");
+      const current = picker.value || todayISO();
+      const d = new Date(current + "T00:00:00");
+      d.setDate(d.getDate() + delta);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      picker.value = `${year}-${month}-${day}`;
+      document.getElementById("quickDateSelect").value = "other";
+      renderTasks();
+    }
+
+    function setupShortcuts() {
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+          e.preventDefault();
+          addTask();
+        }
+
+        if ((e.metaKey || e.ctrlKey) && e.key === "1") {
+          e.preventDefault();
+          const datePicker = document.getElementById("datePicker");
+          datePicker.value = todayISO();
+          document.getElementById("quickDateSelect").value = "today";
+          renderTasks();
+        }
+
+        if (e.altKey && e.key === "ArrowLeft") {
+          e.preventDefault();
+          changeDay(-1);
+        }
+
+        if (e.altKey && e.key === "ArrowRight") {
+          e.preventDefault();
+          changeDay(1);
+        }
+      });
+
+      const titleInput = document.getElementById("taskTitle");
+      titleInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addTask();
+        }
+      });
+    }
+
+    function setupQuickDateSelect() {
+      const quickSelect = document.getElementById("quickDateSelect");
+      const datePicker = document.getElementById("datePicker");
+
+      quickSelect.addEventListener("change", () => {
+        const value = quickSelect.value;
+        if (value === "today") {
+          datePicker.value = todayISO();
+          renderTasks();
+        } else if (value === "tomorrow") {
+          datePicker.value = tomorrowISO();
+          renderTasks();
+        } else {
+          datePicker.focus();
+        }
+      });
+    }
+
+    function setupStatsMode() {
+      const buttons = document.querySelectorAll("#statsModeGroup .segmented-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentStatsMode = btn.dataset.mode;
+          buttons.forEach(b => b.classList.toggle("active", b === btn));
+          const dateStr = document.getElementById("datePicker").value || todayISO();
+          updateProductivityStats(dateStr);
+        });
+      });
+    }
+
+    function loadCategories() {
+      try {
+        const raw = localStorage.getItem(CATEGORY_KEY);
+        const extras = raw ? JSON.parse(raw) : [];
+        const set = new Set([...DEFAULT_CATEGORIES, ...(Array.isArray(extras) ? extras : [])]);
+        return Array.from(set);
+      } catch (e) {
+        return DEFAULT_CATEGORIES.slice();
+      }
+    }
+
+    function saveCategories(list) {
+      const extras = list.filter(c => !DEFAULT_CATEGORIES.includes(c));
+      localStorage.setItem(CATEGORY_KEY, JSON.stringify(extras));
+    }
+
+    function renderCategoryOptions() {
+      const select = document.getElementById("taskCategorySelect");
+      const current = select.value;
+      const cats = loadCategories();
+      select.innerHTML = "";
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        select.appendChild(opt);
+      });
+      if (current && cats.includes(current)) {
+        select.value = current;
+      }
+    }
+
+    function setupCategoryAdder() {
+      const btn = document.getElementById("addCategoryBtn");
+      btn.addEventListener("click", () => {
+        const name = (prompt("Nome da nova categoria:") || "").trim();
+        if (!name) return;
+        const currentCats = loadCategories();
+        if (!currentCats.includes(name)) {
+          currentCats.push(name);
+          saveCategories(currentCats);
+          renderCategoryOptions();
+          document.getElementById("taskCategorySelect").value = name;
+        }
+      });
+    }
+
+    function setupPrioritySelectColor() {
+      const select = document.getElementById("taskPrioritySelect");
+
+      function apply() {
+        select.classList.remove("priority-select-alta", "priority-select-media", "priority-select-baixa");
+        if (select.value === "alta") {
+          select.classList.add("priority-select-alta");
+        } else if (select.value === "baixa") {
+          select.classList.add("priority-select-baixa");
+        } else {
+          select.classList.add("priority-select-media");
+        }
+      }
+
+      select.addEventListener("change", apply);
+      apply();
+    }
+
+    // init
+    document.addEventListener("DOMContentLoaded", () => {
+      const datePicker = document.getElementById("datePicker");
+      datePicker.value = todayISO();
+
+      document.getElementById("addTaskBtn").addEventListener("click", addTask);
+      document.getElementById("clearDoneBtn").addEventListener("click", clearDoneForCurrentDay);
+
+      datePicker.addEventListener("change", () => {
+        document.getElementById("quickDateSelect").value = "other";
+        renderTasks();
+      });
+
+      const areaButtons = document.querySelectorAll("#areaGroup .segmented-btn");
+      areaButtons.forEach(btn => {
+        btn.addEventListener("click", () => setArea(btn.dataset.area));
+      });
+
+      document.getElementById("hideDoneToggle").addEventListener("change", (e) => {
+        hideDone = e.target.checked;
+        renderTasks();
+      });
+
+      renderCategoryOptions();
+      setupCategoryAdder();
+      setupPrioritySelectColor();
+      setupQuickDateSelect();
+      setupStatsMode();
+      setupShortcuts();
+      renderTasks();
+    });
+  </script>
+</body>
+</html>
